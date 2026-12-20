@@ -11,11 +11,11 @@
 
   let DATA = null;
   let PEOPLE = [];
-  let state = { cat: 'all', decade: 'all', q: '', personKey: null, visitIdx: 0, locFilter: null };
+  let state = { cat: 'all', decade: 'all', q: '', personKey: null, visitIdx: 0, locFilter: null, heat: false };
   const HOME = { x: 560, y: 250, w: 1880, h: 1880 * (H / W) };
   let view = { ...HOME };
 
-  const CAT_COLOR = { '元首': '#94070A', '政府首脑': '#b8894a', '国际组织': '#2f6f8f', '议长': '#5c7a4a', '前政要': '#7a5c99', '副总统级': '#8a6a3a' };
+  const CAT_COLOR = { '元首': '#94070A', '政府首脑': '#b8894a', '国际组织': '#2f6f8f', '议长': '#5c7a4a', '前政要': '#7a5c99', '副总统级': '#8a6a3a', '王室成员': '#b06a4a' };
 
   const $ = (s) => document.querySelector(s);
 
@@ -166,7 +166,7 @@
                     law:[18,22,'start'], langrun:[16,-10,'start'], sackler:[-16,-12,'end'],
                     packard:[16,16,'start'], dem:[-16,-10,'end'], physics:[16,6,'start'],
                     taigor:[-16,-14,'end'], nmr:[16,8,'start'],
-                    saudi:[-16,-16,'end'], zhihua:[16,12,'start'], zhengda:[-16,-12,'end'] }[id] || [16,6,'start'];
+                    saudi:[-16,-16,'end'], zhihua:[16,12,'start'], zhengda:[-16,-12,'end'], friendtree:[18,26,'start'] }[id] || [16,6,'start'];
       const hitR = id === 'campus' ? 0 : 34;
       g.innerHTML = `
         <circle class="hit" cx="${loc.x}" cy="${loc.y}" r="${hitR}" fill="transparent"></circle>
@@ -388,6 +388,7 @@
     saudi: '阿卜杜勒·阿齐兹国王公共图书馆北大分馆：与北大图书馆相邻但为独立建筑，2017 年萨勒曼国王在此揭幕并接受名誉博士学位。',
     zhihua: '智华楼原为电教楼，正门朝西与百周年讲堂隔路相望；1994年金泳三在此演讲，2023年更名并交付数学科学学院。',
     zhengda: '勺园7号楼正大国际中心：2009年金大中以个人身份在此讲座，谈朝核问题与东北亚未来。',
+    friendtree: '英杰交流中心门前的友谊树：奥巴桑乔 2005 年栽“中尼友谊树”，格里姆松同年栽“中冰友谊之树”。',
     lake: '未名湖—博雅塔：卡梅伦 2010 年演讲后独自绕湖一周、参观博雅塔；施泰因迈尔 2026 年由德语系学生陪同沿北岸小路步行。',
     lakenorth: '未名湖北岸的小路：施泰因迈尔 2026 年由德语系学生陪同步行，照片里的树影与路灯就在这一段。'
   };
@@ -533,6 +534,38 @@
       </div>`;
   }
 
+  // ---------- heatmap ----------
+  function toggleHeat() {
+    state.heat = !state.heat;
+    const btn = document.getElementById('heatBtn');
+    const legend = document.getElementById('heatLegend');
+    btn.classList.toggle('on', state.heat);
+    document.getElementById('map').classList.toggle('heat-on', state.heat);
+    legend.hidden = !state.heat;
+    if (!state.heat) { document.getElementById('heat').innerHTML = ''; return; }
+    const counts = {};
+    DATA.leaders.forEach(l => l.locs.forEach(id => { if (id !== 'campus') counts[id] = (counts[id] || 0) + 1; }));
+    const max = Math.max(1, ...Object.values(counts));
+    const g = document.getElementById('heat');
+    g.innerHTML = '';
+    Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([id, n]) => {
+      const loc = DATA.locs[id]; if (!loc) return;
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', loc.x); c.setAttribute('cy', loc.y);
+      c.setAttribute('r', 90 + (n / max) * 190);
+      c.setAttribute('fill', 'url(#heatGrad)');
+      c.setAttribute('class', 'heat');
+      c.setAttribute('opacity', (0.55 + 0.45 * (n / max)).toFixed(2));
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      t.textContent = `${loc.name}：${n} 人次`;
+      c.appendChild(t);
+      g.appendChild(c);
+    });
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6)
+      .map(([id, n]) => `${DATA.locs[id].name.split('（')[0]} ${n}`).join(' · ');
+    legend.innerHTML = `<b>访问地点热力图</b><span>颜色越深、半径越大 = 到访人次越多（不含“地点不详”）</span><em>${top}</em>`;
+  }
+
   // ---------- init ----------
   async function init() {
     if (window.PKU_DATA) {
@@ -556,10 +589,12 @@
         if (p) showPerson(p.key, p.visits.findIndex(x => x.id === v.id));
       }
     } else if (qs.get('loc')) pinLocation(qs.get('loc'));
+    if (qs.get('heat')) toggleHeat();
     buildInsights();
     document.getElementById('insightBtn').onclick = () => document.getElementById('insights').classList.add('show');
     document.getElementById('insightClose').onclick = () => document.getElementById('insights').classList.remove('show');
     document.getElementById('insights').addEventListener('click', (e) => { if (e.target.id === 'insights') e.currentTarget.classList.remove('show'); });
+    document.getElementById('heatBtn').onclick = toggleHeat;
     document.getElementById('aboutBtn').onclick = () => document.getElementById('about').classList.add('show');
     document.getElementById('aboutClose').onclick = () => document.getElementById('about').classList.remove('show');
     document.getElementById('about').addEventListener('click', (e) => { if (e.target.id === 'about') e.currentTarget.classList.remove('show'); });
