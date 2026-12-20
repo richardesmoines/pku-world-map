@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燕园·世界 —— 外国政要访北大动线图</title>
+<link rel="stylesheet" href="styles.css?v=17">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="seal">燕园<br>世界</div>
+    <div class="titles">
+      <h1>燕园·世界</h1>
+      <p class="sub">外国政要来访北京大学动线图 <span class="dot">·</span> 1978—2026</p>
+    </div>
+  </div>
+  <div class="topright">
+    <div class="search">
+      <input id="search" type="search" placeholder="搜索国家、姓名或时间…" autocomplete="off">
+    </div>
+    <div class="stats" id="stats"></div>
+    <button id="insightBtn" class="aboutbtn">观察</button>
+    <button id="aboutBtn" class="aboutbtn">关于本图</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">全部</button>
+      <button class="chip" data-cat="元首">国家元首</button>
+      <button class="chip" data-cat="政府首脑">政府首脑</button>
+      <button class="chip" data-cat="国际组织">国际组织</button>
+      <button class="chip" data-cat="议长">立法机构</button>
+      <button class="chip" data-cat="前政要">前政要</button>
+    </div>
+    <div class="decades" id="decades"></div>
+    <ol class="list" id="list"></ol>
+    <div class="sidebar-foot">
+      <p>点击人物 → 地图显示其动线或到访点</p>
+      <p>鼠标移到建筑 → 显示到访过的政要</p>
+    </div>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#94070A"/>
+          </marker>
+        </defs>
+        <image id="basemap" href="assets/map.png" x="0" y="0" width="2484" height="1672"></image>
+        <g id="routes"></g>
+        <g id="markers"></g>
+      </svg>
+      <div class="tooltip" id="tooltip"></div>
+      <div class="zoomctl">
+        <button id="zin" title="放大">＋</button>
+        <button id="zout" title="缩小">－</button>
+        <button id="zreset" title="复位">复位</button>
+      </div>
+      <div class="mapnote">地图为燕园手绘示意图，标注位置为示意，非精确测绘</div>
+    </div>
+
+    <div class="detail" id="detail" hidden>
+      <button class="close" id="dclose">×</button>
+      <div class="dhead">
+        <img id="davatar" alt="">
+        <div>
+          <h2 id="dname"></h2>
+          <p id="dtitle"></p>
+          <p id="ddate"></p>
+        </div>
+      </div>
+      <div class="visit-chips" id="dvisits"></div>
+      <div class="dbody">
+        <div class="block">
+          <h3>到访动线</h3>
+          <ol id="droute" class="steps"></ol>
+        </div>
+        <div class="block">
+          <h3>来访成果</h3>
+          <p id="doutcome"></p>
+        </div>
+        <div class="block" id="dphotosBlock" hidden>
+          <h3>现场照片</h3>
+          <div class="photos" id="dphotos"></div>
+        </div>
+        <div class="block" id="dnoteBlock" hidden>
+          <p class="note" id="dnote"></p>
+        </div>
+        <a id="dsrc" class="src" target="_blank" rel="noopener">查看报道原文 ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="about" id="insights">
+  <div class="about-card wide">
+    <button id="insightClose" class="close">×</button>
+    <h2>燕园里的世界：三层观察</h2>
+    <p class="lead">同一栋楼、同一个年代，来访者其实有共同的「性格」。以下统计由本图数据自动生成。</p>
+    <div id="insightBody"></div>
+  </div>
+</div>
+
+<div class="about" id="about">
+  <div class="about-card">
+    <button id="aboutClose" class="close">×</button>
+    <h2>关于这张「北大世界地图」</h2>
+    <p>以燕园为原点，把改革开放以来到访北京大学的外国政要放回校园空间：他们从哪里进来、在哪个礼堂演讲、在哪座小院签约、又在哪栋楼里座谈。</p>
+    <h4>怎么读</h4>
+    <ul>
+      <li>左侧点击人物：地图上出现其到访动线（多点则连线、单点则脉冲标记），右侧显示来访成果。</li>
+      <li>同一位领导人的多次来访（如曼德拉 1992/1999、卢卡申科 2016/2023/2026）合并为一张卡片，点开后用年份按钮切换。</li>
+      <li>鼠标移到建筑：显示该地点到访过的所有政要，可点选查看。</li>
+      <li>人物页的「现场照片」为校方报道配图，点击可跳转原图；照片既是证据，也是点位判断的依据之一。</li>
+      <li>空心金边的地点是「地标索引」（如未名湖、百讲堂），暂无收录到访者，不与统计混在一起。</li>
+      <li>滚轮缩放、拖拽平移；「复位」回到全图。</li>
+    </ul>
+    <h4>数据与方法</h4>
+    <ul>
+      <li>人物与成果：据北京大学新闻网、国际合作部、光明日报、人民日报、美国政府出版物（PPP）等公开报道整理，每条附原文链接。</li>
+      <li>路线：仅还原报道中明确写出的移动顺序（如「抵达英杰交流中心—泰戈尔像献花—阳光厅演讲」），箭头表示先后而非实际步行路径。</li>
+      <li>地点坐标：以北大官网校园地图的标注点为基准，并按校内实际方位逐点复核（如法学院在东操场东南角、办公楼正对西门）；底图为燕园手绘示意图，标注位置为示意，非精确测绘。</li>
+      <li>范围：1978—2026 年，含国家元首、政府首脑、立法机构负责人与国际组织主要负责人；部级及以下、前政要暂未收入。</li>
+    </ul>
+    <p class="about-foot">区域国别学概论 · 期末作业 · 燕园与世界的地理联结</p>
+  </div>
+</div>
+
+<script src="data.js?v=17"></script>
+<script src="app.js?v=17"></script>
+</body>
+</html>
