@@ -153,6 +153,13 @@
    "y": 815,
    "kind": "venue",
    "desc": "沙特国王图书馆北大分馆，位于北大图书馆北侧，是独立建筑。2017年3月17日萨勒曼国王在此为分馆揭幕，并在分馆报告厅接受北大名誉博士学位。"
+  },
+  "friendtree": {
+   "name": "友谊树（英杰门前）",
+   "x": 1730,
+   "y": 1108,
+   "kind": "venue",
+   "desc": "英杰交流中心门前的两棵友谊树：2005年4月15日尼日利亚总统奥巴桑乔栽下“中尼友谊树”；同年5月18日冰岛总统格里姆松栽下“中冰友谊之树”。"
   }
  },
  "leaders": [
@@ -521,12 +528,27 @@
    "year": 2005,
    "cat": "元首",
    "locs": [
-    "campus"
+    "friendtree",
+    "yingjie"
    ],
-   "outcome": "获北京大学名誉博士学位。",
-   "src": "https://grs.pku.edu.cn/docs/2020-09/20200904122959755548.pdf",
+   "outcome": "与夫人在英杰交流中心门前栽种“中尼友谊树”；随后接受北大名誉博士学位并演讲，鼓励非洲学生学习中文。",
+   "src": "https://pkunews.lb.pku.edu.cn/xwzh/129-74998.htm",
    "note": "",
-   "avatar": "obasanjo.jpg"
+   "avatar": "obasanjo.jpg",
+   "path": [
+    [
+     1730,
+     1108
+    ],
+    [
+     1718,
+     1094
+    ],
+    [
+     1710,
+     1084
+    ]
+   ]
   },
   {
    "id": "toledo",
@@ -592,16 +614,31 @@
    "title": "冰岛总统",
    "country": "冰岛",
    "flag": "🇮🇸",
-   "date": "2005-05-19",
+   "date": "2005-05-18",
    "year": 2005,
    "cat": "元首",
    "locs": [
+    "friendtree",
     "yingjie"
    ],
-   "outcome": "访问北大并发表演讲。",
-   "src": "http://news.pku.edu.cn/info/7921/3185431.htm",
+   "outcome": "在英杰交流中心门前栽种“中冰友谊之树”，随后在英杰交流中心演讲《冰岛与中国：经验与教训——通往未来之路》。",
+   "src": "http://news.pku.edu.cn/xwzh/129-97046.htm",
    "note": "",
-   "avatar": "grimsson.jpg"
+   "avatar": "grimsson.jpg",
+   "path": [
+    [
+     1730,
+     1108
+    ],
+    [
+     1718,
+     1094
+    ],
+    [
+     1710,
+     1084
+    ]
+   ]
   },
   {
    "id": "enkhbayar",
@@ -632,11 +669,11 @@
    "year": 2006,
    "cat": "元首",
    "locs": [
-    "campus"
+    "office"
    ],
-   "outcome": "在北大发表演讲，强调世界需要进一步了解中国，并与学生面对面交流。",
-   "src": "http://news.pku.edu.cn/info/7921/3140301.htm",
-   "note": "",
+   "outcome": "在办公楼礼堂发表演讲《中法伙伴关系：一个为了和平与进步的雄心》，以“中国万岁！法国万岁！法中友谊长存！”三句作结；北大赠送仿古校匾。",
+   "src": "https://fr.china-embassy.gov.cn/chn/zfzj/200610/t20061026_2586901.htm",
+   "note": "演讲趣闻据中新社2006-10-26报道",
    "avatar": "chirac.jpg"
   },
   {
@@ -646,14 +683,14 @@
    "title": "阿尔及利亚总统",
    "country": "阿尔及利亚",
    "flag": "🇩🇿",
-   "date": "2006-11-08",
+   "date": "2006-11-07",
    "year": 2006,
    "cat": "元首",
    "locs": [
-    "campus"
+    "yingjie"
    ],
-   "outcome": "获北京大学名誉教授称号并演讲：“文明应该相互对话”。",
-   "src": "http://news.pku.edu.cn/info/7921/3145161.htm",
+   "outcome": "在英杰交流中心阳光大厅向400余名师生演讲，谈非洲发展、中非关系与“文明对话而不是文明冲突”，并接受北大名誉教授称号。",
+   "src": "http://news.pku.edu.cn/info/7921/3145141.htm",
    "note": "",
    "avatar": "bouteflika.jpg"
   },
@@ -700,14 +737,14 @@
    "title": "日本首相",
    "country": "日本",
    "flag": "🇯🇵",
-   "date": "2007-12-29",
+   "date": "2007-12-28",
    "year": 2007,
    "cat": "政府首脑",
    "locs": [
     "office"
    ],
-   "outcome": "在北大演讲并提出“北京大学福田方案”，推动中日青年交流。",
-   "src": "http://news.pku.edu.cn/info/7921/3113221.htm",
+   "outcome": "在办公楼礼堂演讲，提出“北京大学福田方案”：举办学术研讨会、每年选拔100名北大学生和50名附中学生赴日进修、继续支持日本研究中心集中授课。",
+   "src": "https://pkunews.lb.pku.edu.cn/xwzh/129-117947.htm",
    "note": "",
    "avatar": "fukuda.jpg"
   },
@@ -922,7 +959,7 @@
    "locs": [
     "yingjie"
    ],
-   "outcome": "到访北大并发表演讲。",
+   "outcome": "到访北大并发表演讲；演讲后获赠北大前身“京师大学堂”牌匾复制品作留念。",
    "src": "http://news.pku.edu.cn/info/7921/3028071.htm",
    "note": "",
    "avatar": "ahmadinejad.jpg"
@@ -940,7 +977,7 @@
    "locs": [
     "yingjie"
    ],
-   "outcome": "到访北大并发表演讲。",
+   "outcome": "到访北大并发表演讲；演讲后，周其凤校长赠送“大学堂”牌匾复制品作留念。",
    "src": "http://news.pku.edu.cn/info/7921/3025221.htm",
    "note": "",
    "avatar": "zuma.jpg"
@@ -952,13 +989,13 @@
    "title": "卢旺达总统",
    "country": "卢旺达",
    "flag": "🇷🇼",
-   "date": "2012-09-18",
+   "date": "2012-09-15",
    "year": 2012,
    "cat": "元首",
    "locs": [
     "langrun"
    ],
-   "outcome": "访问北大并发表演讲。",
+   "outcome": "访问北大并发表演讲；会见后，周其凤校长赠送“大学堂”牌匾复制品作留念。",
    "src": "http://news.pku.edu.cn/info/7921/3022151.htm",
    "note": "",
    "avatar": "kagame.jpg"
@@ -970,7 +1007,7 @@
    "title": "埃塞俄比亚总统",
    "country": "埃塞俄比亚",
    "flag": "🇪🇹",
-   "date": "2014-07-10",
+   "date": "2014-07-09",
    "year": 2014,
    "cat": "元首",
    "locs": [
@@ -1706,7 +1743,7 @@
    "src": "https://k.sina.com.cn/article_2375086267_8d90f0bb02001959o.html",
    "note": "年份据《华盛顿邮报》1979年报道订正（此前误记为1985年）；具体日期未考，记为8月",
    "year": 1979,
-   "avatar": "mondale85.jpg"
+   "avatar": "mondale79.jpg"
   },
   {
    "id": "alfonsin88",
@@ -2124,7 +2161,8 @@
    "outcome": "以个人身份访问北大，在勺园正大国际中心作讲座《朝核问题的解决及东北亚的未来——对中国的期待》，主张用对话解决朝核问题。",
    "src": "https://chinese.joins.com/news/articleView.html?idxno=10512",
    "note": "以个人身份访问",
-   "year": 2009
+   "year": 2009,
+   "avatar": "kim09.jpg"
   },
   {
    "id": "kimyoungsam",
@@ -2141,7 +2179,8 @@
    "outcome": "携夫人孙命顺访问北大，在电教报告厅演讲《以韩中合作开创共生新时代》，以两国江河在黄海汇合比喻韩中交流是“宿命的缘分”。",
    "src": "https://news.sina.cn/2017-12-15/detail-ifyptfcn0772718.d.html",
    "note": "电教楼今更名智华楼（数学科学学院）",
-   "year": 1994
+   "year": 1994,
+   "avatar": "kimyoungsam.jpg"
   },
   {
    "id": "chavez",
@@ -2158,7 +2197,8 @@
    "outcome": "在北大演讲，谈委内瑞拉面临的挑战与“21世纪社会主义”构想，表示应像中国一样走有自己特色的道路。",
    "src": "https://chavezenlinea.hugochavez.ve/documento/93af426f-ce90-4578-a304-d5308fc1c70b",
    "note": "场地报道未写明，按惯例标注办公楼礼堂；演讲全文为西文记录",
-   "year": 2004
+   "year": 2004,
+   "avatar": "chavez.jpg"
   },
   {
    "id": "blair14",
@@ -2175,7 +2215,8 @@
    "outcome": "以托尼·布莱尔信仰基金会创始人身份访校，与哲学系、国际关系学院、社会学系、外国语学院学者座谈宗教与信仰议题。",
    "src": "https://news.pku.edu.cn/xwzh/129-283723.htm",
    "note": "以个人/基金会身份访问，地点未写明",
-   "year": 2014
+   "year": 2014,
+   "avatar": "blair14.jpg"
   },
   {
    "id": "hollande18",
@@ -2192,7 +2233,8 @@
    "outcome": "在光华管理学院1号楼898创新空间演讲《欧洲一体化》，谈欧盟的优势、风险与中欧关系，并与学生交流。",
    "src": "http://news.pku.edu.cn/info/12521/3273901.htm",
    "note": "地点为光华1号楼898创新空间",
-   "year": 2018
+   "year": 2018,
+   "avatar": "hollande18.jpg"
   },
   {
    "id": "kissinger18",
@@ -2209,7 +2251,8 @@
    "outcome": "会见校长郝平；与国际关系学院20余名学生座谈（王缉思主持），回答中美关系等问题。",
    "src": "https://news.pku.edu.cn/xwzh/129-305007.htm",
    "note": "地点未写明",
-   "year": 2018
+   "year": 2018,
+   "avatar": "kissinger18.jpg"
   },
   {
    "id": "raffarin23",
@@ -2226,7 +2269,8 @@
    "outcome": "以法国总统特别代表身份访问北大，校党委书记郝平、校长龚旗煌分别会见。",
    "src": "http://news.pku.edu.cn/info/2921/168181.htm",
    "note": "会见地点未写明",
-   "year": 2023
+   "year": 2023,
+   "avatar": "raffarin23.jpg"
   },
   {
    "id": "prodi25",
@@ -2243,7 +2287,89 @@
    "outcome": "应“大学堂”顶尖学者讲学计划邀请访校，获聘北大“阿涅利意大利文明讲席”，在国际关系学院、经济学院、碳中和研究院、外国语学院及燕京学堂开展系列讲座。",
    "src": "http://news.pku.edu.cn/info/2921/151651.htm",
    "note": "日期为报道日；多院系讲座，未逐一定位",
-   "year": 2025
+   "year": 2025,
+   "avatar": null
+  },
+  {
+   "id": "annan15",
+   "name": "科菲·安南",
+   "en": "Kofi Annan",
+   "title": "联合国前秘书长、科菲·安南基金会主席",
+   "country": "联合国",
+   "flag": "🇺🇳",
+   "date": "2015-04-21",
+   "cat": "前政要",
+   "locs": [
+    "linhu",
+    "yingjie"
+   ],
+   "path": [
+    [
+     1270,
+     706
+    ],
+    [
+     1420,
+     760
+    ],
+    [
+     1560,
+     850
+    ],
+    [
+     1660,
+     980
+    ],
+    [
+     1700,
+     1060
+    ],
+    [
+     1710,
+     1084
+    ]
+   ],
+   "outcome": "在临湖轩会见常务副校长柯杨；次日获颁北大“大学堂”顶尖学者讲学计划证书，并在英杰交流中心发表演讲《构建更加和谐的世界秩序》。",
+   "src": "http://news.pku.edu.cn/info/7921/2967791.htm",
+   "note": "这是安南第三次访问北大（2006、2009、2015）",
+   "year": 2015,
+   "avatar": "annan15.jpg"
+  },
+  {
+   "id": "grimsson16",
+   "name": "奥拉维尔·拉格纳·格里姆松",
+   "en": "Ólafur Ragnar Grímsson",
+   "title": "冰岛前总统",
+   "country": "冰岛",
+   "flag": "🇮🇸",
+   "date": "2016-12-07",
+   "cat": "前政要",
+   "locs": [
+    "campus"
+   ],
+   "outcome": "以冰岛前总统身份再次访问北京大学。",
+   "src": "http://news.pku.edu.cn/",
+   "note": "以个人身份访问，地点未见记载",
+   "year": 2016,
+   "avatar": "grimsson16.jpg"
+  },
+  {
+   "id": "rania",
+   "name": "拉尼娅·阿尔-阿卜杜拉",
+   "en": "Queen Rania of Jordan",
+   "title": "约旦王后",
+   "country": "约旦",
+   "flag": "🇯🇴",
+   "date": "2007-09-04",
+   "cat": "王室成员",
+   "locs": [
+    "campus"
+   ],
+   "outcome": "访问北大对外汉语教育学院、观摩留学生汉语学习，并与国际关系学院师生座谈。",
+   "src": "http://news.pku.edu.cn/info/7921/3123971.htm",
+   "note": "两处院系楼栋未在图上单列",
+   "year": 2007,
+   "avatar": "rania.jpg"
   }
  ]
 }
