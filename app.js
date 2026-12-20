@@ -166,7 +166,7 @@
                     law:[18,22,'start'], langrun:[16,-10,'start'], sackler:[-16,-12,'end'],
                     packard:[16,16,'start'], dem:[-16,-10,'end'], physics:[16,6,'start'],
                     taigor:[-16,-14,'end'], nmr:[16,8,'start'],
-                    saudi:[-16,-16,'end'], zhihua:[16,12,'start'], zhengda:[-16,-12,'end'], friendtree:[18,26,'start'] }[id] || [16,6,'start'];
+                    saudi:[-16,-16,'end'], zhihua:[16,12,'start'], zhengda:[-16,-12,'end'], friendtree:[18,26,'start'], wprocessor:[-16,-14,'end'], yiti:[-16,-8,'end'] }[id] || [16,6,'start'];
       const hitR = id === 'campus' ? 0 : 34;
       g.innerHTML = `
         <circle class="hit" cx="${loc.x}" cy="${loc.y}" r="${hitR}" fill="transparent"></circle>
@@ -389,6 +389,8 @@
     zhihua: '智华楼原为电教楼，正门朝西与百周年讲堂隔路相望；1994年金泳三在此演讲，2023年更名并交付数学科学学院。',
     zhengda: '勺园7号楼正大国际中心：2009年金大中以个人身份在此讲座，谈朝核问题与东北亚未来。',
     friendtree: '英杰交流中心门前的友谊树：奥巴桑乔 2005 年栽“中尼友谊树”，格里姆松同年栽“中冰友谊之树”。',
+    wprocessor: '微处理器研发中心在理科楼群：2010年博科娃在此看北大自主研发微处理器的演示。',
+    yiti: '第一体育馆（“一体”）在未名湖东北、东操场旁：2010年卡梅伦在此观看学生练高尔夫，还让学生演示了一杆。',
     lake: '未名湖—博雅塔：卡梅伦 2010 年演讲后独自绕湖一周、参观博雅塔；施泰因迈尔 2026 年由德语系学生陪同沿北岸小路步行。',
     lakenorth: '未名湖北岸的小路：施泰因迈尔 2026 年由德语系学生陪同步行，照片里的树影与路灯就在这一段。'
   };
