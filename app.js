@@ -11,7 +11,7 @@
 
   let DATA = null;
   let PEOPLE = [];
-  let state = { cat: 'all', decade: 'all', q: '', personKey: null, visitIdx: 0, locFilter: null, heat: false };
+  let state = { cat: 'all', decade: 'all', q: '', personKey: null, visitIdx: 0, locFilter: null, heat: false, series: null };
   const HOME = { x: 560, y: 250, w: 1880, h: 1880 * (H / W) };
   let view = { ...HOME };
 
@@ -109,6 +109,7 @@
         if (state.cat !== 'all' && ld.cat !== state.cat) return false;
         if (state.decade !== 'all' && String(ld.year).slice(0, 3) !== state.decade) return false;
         if (state.locFilter && !ld.locs.includes(state.locFilter)) return false;
+        if (state.series && ld.country !== state.series) return false;
         return true;
       });
       if (!vs.length) return false;
@@ -150,6 +151,51 @@
     el.querySelectorAll('button').forEach(b => b.onclick = () => {
       state.decade = b.dataset.d; renderDecades(); renderList();
     });
+  }
+
+  // ---------- country series ----------
+  function renderSeries() {
+    const el = $('#series'); if (!el) return;
+    const cnt = {};
+    DATA.leaders.forEach(l => { if (l.cat === '国际组织') return; cnt[l.country] = (cnt[l.country] || 0) + 1; });
+    const arr = Object.entries(cnt).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    el.innerHTML = `<span class="slab">国别系列</span>` + arr.map(([c, n]) =>
+      `<button class="schip ${state.series === c ? 'active' : ''}" data-c="${c}">${c}<i>${n}</i></button>`).join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const c = b.dataset.c;
+      if (state.series === c) { state.series = null; state.personKey = null; clearRoutes(); renderList(); renderSeries(); return; }
+      state.series = c; state.cat = 'all'; state.decade = 'all'; state.q = ''; searchEl.value = '';
+      state.personKey = null; state.locFilter = null;
+      document.querySelectorAll('#filters .chip').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all'));
+      clearRoutes(); renderList(); renderSeries(); showSeries();
+    });
+  }
+
+  function showSeries() {
+    const c = state.series; if (!c) return;
+    const vs = DATA.leaders.filter(l => l.country === c).sort((a, b) => a.date.localeCompare(b.date));
+    const people = {}, venues = {}, tagsC = {};
+    vs.forEach(v => {
+      people[v.name + '|' + v.country] = 1;
+      v.locs.forEach(id => { venues[id] = (venues[id] || 0) + 1; });
+      (v.tags || []).forEach(t => { tagsC[t] = (tagsC[t] || 0) + 1; });
+    });
+    clearRoutes();
+    detail.hidden = false;
+    $('#davatar').style.display = 'none';
+    $('#dname').textContent = `${c}系列`;
+    $('#dtitle').textContent = `${vs.length} 人次 · ${Object.keys(people).length} 位 · ${vs[0].year}—${vs[vs.length - 1].year}`;
+    $('#ddate').textContent = '按国家汇总的来访系列';
+    $('#hroute').textContent = '系列到访地点';
+    $('#droute').innerHTML = Object.entries(venues).sort((a, b) => b[1] - a[1])
+      .map(([id, n]) => `<li>${DATA.locs[id].name} · ${n} 次</li>`).join('');
+    $('#houtcome').textContent = '系列成果概览';
+    $('#doutcome').textContent = '成果类型：' + Object.entries(tagsC).sort((a, b) => b[1] - a[1])
+      .map(([t, n]) => `${t} ${n}`).join('、') + '。点击左侧人物可查看每次来访的动线与成果。';
+    $('#dtagBlock').hidden = true;
+    $('#dvisits').innerHTML = '';
+    $('#dphotosBlock').hidden = true; $('#dnoteBlock').hidden = true; $('#dsrc').style.display = 'none';
+    fitTo(Object.keys(venues).map(id => ({ x: DATA.locs[id].x, y: DATA.locs[id].y })), 260);
   }
 
   // ---------- map markers ----------
@@ -233,7 +279,10 @@
     $('#droute').innerHTML = grouped.length
       ? grouped.map(g => `<li><b>${g.name}</b> · ${g.visits.map(v => v.year).join('、')} · ${g.title}</li>`).join('')
       : '<li class="empty-li">暂无收录的到访记录</li>';
+    $('#hroute').textContent = '到访动线';
+    $('#houtcome').textContent = '来访成果';
     $('#doutcome').textContent = '—— 点击左侧人物，可查看其完整动线与来访成果。';
+    $('#dtagBlock').hidden = true;
     $('#dnoteBlock').hidden = true;
     $('#dsrc').style.display = 'none';
     fitTo([{ x: loc.x, y: loc.y }], 260);
@@ -282,8 +331,13 @@
     $('#dname').textContent = ld.name;
     $('#dtitle').textContent = `${ld.flag} ${ld.title} · ${ld.country}`;
     $('#ddate').textContent = `${ld.date}　${ld.cat}`;
+    $('#hroute').textContent = '到访动线';
+    $('#houtcome').textContent = '来访成果';
     $('#droute').innerHTML = pts.map(p => `<li>${p.name}</li>`).join('');
     $('#doutcome').textContent = ld.outcome;
+    const tgs = ld.tags || [];
+    $('#dtagBlock').hidden = !tgs.length;
+    $('#dtags').innerHTML = tgs.map(t => `<span class="tag">${t}</span>`).join('');
     if (ld.note) { $('#dnote').textContent = '注：' + ld.note; $('#dnoteBlock').hidden = false; }
     else $('#dnoteBlock').hidden = true;
     const pb = $('#dphotosBlock'), pd = $('#dphotos');
@@ -480,6 +534,26 @@
     const rMax = Math.max(...Object.values(rCount));
     const rBars = rOrder.map(r => `
       <div class="bar"><span class="bl">${r}</span><span class="bt"><i style="width:${Math.round((rCount[r]||0)/rMax*100)}%"></i></span><span class="bv">${rCount[r]||0}</span></div>`).join('');
+    const periodStats = Object.keys(PERIODS).map(k => {
+      const p = PERIODS[k]; const arr = (byPeriod[p.name] || []);
+      if (!arr.length) return '';
+      const c = {}; arr.forEach(l => { const t = typeOf(l.country); c[t] = (c[t] || 0) + 1; });
+      return `<div class="iv"><div class="ivh"><b>${p.name}　${p.title}</b><span>${arr.length} 人次</span></div>
+        <p>${c['发达国家'] || 0} 个发达国家、${c['发展中国家'] || 0} 个发展中国家${c['国际组织'] ? '、' + c['国际组织'] + ' 个国际组织' : ''}的来访。${p.text}</p>
+        <p class="ivn">${arr.slice(-10).map(l => l.name).join('、')}${arr.length > 10 ? ' 等' : ''}</p></div>`;
+    }).join('');
+
+    const TAG_ORDER = ['发表演讲','授予名誉博士','授予名誉教授','签署合作项目','揭牌/落成','会见座谈','参观访问','友谊树/植树','体育交流','论坛/人文交流','其他'];
+    const tagCount = {}; DATA.leaders.forEach(l => (l.tags || []).forEach(t => { tagCount[t] = (tagCount[t] || 0) + 1; }));
+    const tagMax = Math.max(...Object.values(tagCount));
+    const tagBars = TAG_ORDER.map(t => `
+      <div class="bar"><span class="bl">${t}</span><span class="bt"><i style="width:${Math.round((tagCount[t] || 0) / tagMax * 100)}%"></i></span><span class="bv">${tagCount[t] || 0}</span></div>`).join('');
+    const tagRows = TAG_ORDER.map(t => {
+      const arr = DATA.leaders.filter(l => (l.tags || []).includes(t));
+      const names = arr.slice(0, 6).map(l => l.name).join('、') + (arr.length > 6 ? ' 等' : '');
+      return `<tr><td>${t}</td><td>${arr.length}</td><td style="text-align:left">${names}</td></tr>`;
+    }).join('');
+
     const periods = ['1978—1997','1998—2012','2013—2019','2020—2022','2023—2026'];
     const cell = (p, t) => DATA.leaders.filter(l => periodOf2(l.year) === p && typeOf(l.country) === t).length;
     const pTable = periods.map(p => `<tr><td>${p}</td><td>${cell(p,'发达国家')}</td><td>${cell(p,'发展中国家')}</td><td>${cell(p,'国际组织')}</td><td>${DATA.leaders.filter(l=>periodOf2(l.year)===p).length}</td></tr>`).join('');
@@ -503,16 +577,7 @@
         <thead><tr><th>时期</th><th>发达国家</th><th>发展中国家</th><th>国际组织</th><th>合计</th></tr></thead>
         <tbody>${pTable}</tbody>
       </table>
-      <div class="ivs" style="margin-top:12px">
-        <div class="iv"><div class="ivh"><b>1978—1997　破冰期</b><span>11 人次</span></div>
-          <p>发达国家 5、发展中国家 6，几乎全靠“元首来访＋名校演讲”这一条渠道。来访者两极：西欧（意大利三人）与拉美、非洲、中东的建交国。地点记录大量缺失，说明当时高校外事接待尚未机制化。</p></div>
-        <div class="iv"><div class="ivh"><b>1998—2012　大国关系期</b><span>36 人次</span></div>
-          <p>发展中国家 22、发达国家 11、国际组织 3，是总量最高的一段。中国入世、奥运、金融危机把“中国经验”推上前台：非洲与南亚元首密集来访，世行、联合国也开始进校园。欧洲 8 人次，俄罗斯、德国、法国、英国轮番登场。</p></div>
-        <div class="iv"><div class="ivh"><b>2013—2019　周边与“一带一路”</b><span>16 人次</span></div>
-          <p>发达国家与发展中国家各 7 人次，结构罕见地平衡；欧洲仍居首（7），中亚、东南亚、南亚各有点位。议题从“听中国讲”转向“与中国签”：名誉教授、联合研究中心、合作备忘录明显增多。</p></div>
-        <div class="iv"><div class="ivh"><b>2023—2026　后疫情重组</b><span>20 人次</span></div>
-          <p>发展中国家 10、发达国家 4、国际组织 6。国际组织占比达三成，是四个时期里最高的——气候（WMO）、核（IAEA）、私法（HCCH）、体育（FISU）等技术性机构成为新的“校园常客”；欧洲 6 人次，说明中欧关系在摩擦中仍保持高层往来。</p></div>
-      </div>
+      ${periodStats}
       <h3>五、北大在中国大国外交中的角色</h3>
       <div class="ivs">
         <div class="iv"><div class="ivh"><b>① 最高规格的“讲台”</b></div>
@@ -524,7 +589,18 @@
         <div class="iv"><div class="ivh"><b>④ 青年与人文的“缓冲带”</b></div>
           <p>与政府间谈判相比，校园外交的对抗性低。留学生、语言专业、区域研究让“人文交流”有具体载体。北大在外语、区域国别、国际关系上的学科结构，决定了它更适合承接文明对话、青年交流这类“慢议题”。</p></div>
       </div>
-      <h3>六、对照：去了清华却没来北大的领导人</h3>
+      <h3>六、来访成果的分类</h3>
+      <div class="stats2">
+        <div><h4>按类型（一条成果可归多类，共 ${DATA.leaders.length} 人次）</h4>${tagBars}</div>
+        <div><h4>类型说明</h4>
+          <p class="ivn" style="line-height:1.9">一条成果常同时包含“演讲＋授衔＋签约”多类，因此分类可重复计数；新闻里没有明确写出签约、揭牌、赠书的，统一归入“其他”或只记演讲。</p>
+        </div>
+      </div>
+      <table class="ptable">
+        <thead><tr><th>成果类型</th><th>人次</th><th>部分案例</th></tr></thead>
+        <tbody>${tagRows}</tbody>
+      </table>
+      <h3>七、对照：去了清华却没来北大的领导人</h3>
       <div class="ivs">
         <div class="iv"><div class="ivh"><b>1966—2014 累计</b><span>北大 54 · 清华 35</span></div>
           <p>中国校友会网统计：1949 年以来共有 232 位外国领导人访问 52 所中国高校，北大 54 位居首，清华 35 位第二，外交学院 22 位第三。北大总量领先，但清华在某些国家、某些议题上有稳定的“偏好”。</p></div>
@@ -610,7 +686,7 @@
       });
     }
     buildPeople();
-    renderMarkers(); renderDecades(); renderList(); bindMap(); applyView();
+    renderMarkers(); renderSeries(); renderDecades(); renderList(); bindMap(); applyView();
     const qs = new URLSearchParams(location.search);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#dclose').click(); });
     if (qs.get('leader')) {
@@ -620,7 +696,9 @@
         if (p) showPerson(p.key, p.visits.findIndex(x => x.id === v.id));
       }
     } else if (qs.get('loc')) pinLocation(qs.get('loc'));
+    else if (qs.get('series')) { state.series = qs.get('series'); renderSeries(); renderList(); showSeries(); }
     if (qs.get('heat')) toggleHeat();
+    if (qs.get('insight')) document.getElementById('insights').classList.add('show');
     buildInsights();
     document.getElementById('insightBtn').onclick = () => document.getElementById('insights').classList.add('show');
     document.getElementById('insightClose').onclick = () => document.getElementById('insights').classList.remove('show');
