@@ -555,22 +555,46 @@
     const max = Math.max(1, ...Object.values(counts));
     const g = document.getElementById('heat');
     g.innerHTML = '';
-    Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([id, n]) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    ranked.forEach(([id, n]) => {
       const loc = DATA.locs[id]; if (!loc) return;
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      const k = n / max;
+      const r = 130 + 190 * k;
+      const op = 0.42 + 0.5 * k;
+      const c = document.createElementNS(NS, 'circle');
       c.setAttribute('cx', loc.x); c.setAttribute('cy', loc.y);
-      c.setAttribute('r', 90 + (n / max) * 190);
+      c.setAttribute('r', r);
       c.setAttribute('fill', 'url(#heatGrad)');
       c.setAttribute('class', 'heat');
-      c.setAttribute('opacity', (0.55 + 0.45 * (n / max)).toFixed(2));
-      const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      c.setAttribute('opacity', op.toFixed(2));
+      const t = document.createElementNS(NS, 'title');
       t.textContent = `${loc.name}：${n} 人次`;
       c.appendChild(t);
       g.appendChild(c);
+      // hot core: make isolated strong points read clearly
+      const core = document.createElementNS(NS, 'circle');
+      core.setAttribute('cx', loc.x); core.setAttribute('cy', loc.y);
+      core.setAttribute('r', (r * 0.34).toFixed(1));
+      core.setAttribute('fill', 'url(#heatCore)');
+      core.setAttribute('class', 'heat');
+      core.setAttribute('opacity', (0.55 + 0.4 * k).toFixed(2));
+      g.appendChild(core);
     });
-    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6)
-      .map(([id, n]) => `${DATA.locs[id].name.split('（')[0]} ${n}`).join(' · ');
-    legend.innerHTML = `<b>访问地点热力图</b><span>颜色越深、半径越大 = 到访人次越多（不含“地点不详”）</span><em>${top}</em>`;
+    ranked.filter(([, n]) => n >= 5).forEach(([id, n]) => {
+      const loc = DATA.locs[id];
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', loc.x); t.setAttribute('y', loc.y - 34);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('class', 'heatlabel');
+      t.textContent = `${loc.name.replace(/（.*?）/g, '')} ${n}`;
+      g.appendChild(t);
+    });
+    const top = ranked.slice(0, 8)
+      .map(([id, n]) => `${DATA.locs[id].name.split('（')[0]} <i>${n}</i>`).join(' · ');
+    legend.innerHTML = `<b>访问地点热力图</b><span>颜色越深、半径越大 = 到访人次越多（不含“地点不详”）</span>
+      <div class="heatbar"><em>少</em><u></u><em>多</em></div>
+      <p class="heattop">${top}</p>`;
   }
 
   // ---------- init ----------
