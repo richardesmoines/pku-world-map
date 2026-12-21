@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>燕园·世界 —— 外国政要访北大动线图</title>
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="开场">
@@ -99,11 +99,12 @@
         <button id="heatBtn" title="按到访人次绘制热力图">热力图</button>
       </div>
       <div class="heatlegend" id="heatLegend" hidden></div>
-      <div class="mapnote">地图为燕园手绘示意图，标注位置为示意，非精确测绘</div>
+      <div class="mapnote">拖动可自由移动，双击地图复位 · 地图为燕园手绘示意图，标注位置为示意，非精确测绘</div>
     </div>
 
     <div class="detail" id="detail" hidden>
-      <button class="close" id="dclose">×</button>
+      <button class="collapse-btn" id="dcollapse" title="收起信息栏">▾</button>
+      <button class="close" id="dclose" title="关闭信息栏">×</button>
       <div class="dhead">
         <img id="davatar" alt="">
         <div>
@@ -135,6 +136,7 @@
         </div>
         <a id="dsrc" class="src" target="_blank" rel="noopener">查看报道原文 ↗</a>
       </div>
+      <div class="detail-grip" id="detailGrip" title="拖动调整信息栏高度，双击恢复"><span></span></div>
     </div>
   </section>
 </main>
@@ -174,8 +176,8 @@
   </div>
 </div>
 
-<script src="data.js?v=35"></script>
-<script src="app.js?v=35"></script>
+<script src="data.js?v=36"></script>
+<script src="app.js?v=36"></script>
 <script src="intro.js?v=3"></script>
 </body>
 </html>
