@@ -10,9 +10,6 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timers = [], visible = false;
 
-  function seen() { try { return localStorage.getItem('pku_intro_seen') === '1'; } catch (e) { return false; } }
-  function markSeen() { try { localStorage.setItem('pku_intro_seen', '1'); } catch (e) {} }
-
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
   function start() {
@@ -34,7 +31,6 @@
     if (!visible) return;
     visible = false;
     clearTimers();
-    markSeen();
     overlay.classList.add('hide');
     setTimeout(() => { if (!visible) overlay.classList.add('off'); }, 950);
   }
@@ -50,7 +46,7 @@
   });
 
   const deep = ['leader', 'loc', 'series', 'heat', 'insight'].some(k => qs.get(k));
-  if (deep || qs.get('intro') === '0' || (seen() && qs.get('intro') !== '1')) {
+  if (deep || qs.get('intro') === '0') {
     overlay.classList.add('off');
   } else {
     start();
