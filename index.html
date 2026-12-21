@@ -4,9 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>燕园·世界 —— 外国政要访北大动线图</title>
-<link rel="stylesheet" href="styles.css?v=31">
+<link rel="stylesheet" href="styles.css?v=32">
 </head>
 <body>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="开场">
+  <div class="intro-bg"></div>
+  <button class="intro-skip" id="introSkip">跳过</button>
+  <div class="intro-stage story on" id="introStory">
+    <p class="iline" style="--d:.4s">作为一个中国人，我当然希望有更多外国领导人来到中国，亲身感受这片土地的发展。</p>
+    <p class="iline" style="--d:2.3s">可作为北京大学外国语学院的学生，看到武契奇去了清华、西班牙王后莱蒂西娅去了北外，心里总难免有一点不是滋味。</p>
+    <p class="iline" style="--d:4.4s">于是，我把 1978 年以来访问北大的外国政要，一位一位放回燕园——</p>
+    <p class="iline last" style="--d:6.3s">谁来过、他们去了哪里、留下了什么，都在这张图里。</p>
+  </div>
+  <div class="intro-stage title" id="introTitle">
+    <p class="it-small">欢迎来到</p>
+    <h1>燕园<span>·</span>世界</h1>
+    <p class="it-sub">外国政要来访北京大学动线图</p>
+    <p class="it-years">1978 — 2026</p>
+    <button class="intro-enter" id="introEnter">进入地图</button>
+    <p class="it-hint">按 Esc 可跳过</p>
+  </div>
+</div>
 <header class="topbar">
   <div class="brand">
     <div class="seal">燕园<br>世界</div>
@@ -141,21 +159,23 @@
       <li>同一位领导人的多次来访（如曼德拉 1992/1999、卢卡申科 2016/2023/2026）合并为一张卡片，点开后用年份按钮切换。</li>
       <li>鼠标移到建筑：显示该地点到访过的所有政要，可点选查看。</li>
       <li>人物页的「现场照片」为校方报道配图，点击可跳转原图；照片既是证据，也是点位判断的依据之一。</li>
-      <li>空心金边的地点是「地标索引」（如未名湖、百讲堂），暂无收录到访者，不与统计混在一起。</li>
+      <li>右下角「热力图」按地点到访人次叠加显示，可以看出校园里的访问密度。</li>
       <li>滚轮缩放、拖拽平移；「复位」回到全图。</li>
     </ul>
     <h4>数据与方法</h4>
     <ul>
       <li>人物与成果：据北京大学新闻网、国际合作部、光明日报、人民日报、美国政府出版物（PPP）等公开报道整理，每条附原文链接。</li>
-      <li>路线：仅还原报道中明确写出的移动顺序（如「抵达英杰交流中心—泰戈尔像献花—阳光厅演讲」），箭头表示先后而非实际步行路径。</li>
+      <li>路线：还原报道中的移动顺序，并在校园路网上重绘为大致可步行的示意路线（避开湖面与建筑），不是精确的 GPS 轨迹。</li>
       <li>地点坐标：以北大官网校园地图的标注点为基准，并按校内实际方位逐点复核（如法学院在东操场东南角、办公楼正对西门）；底图为燕园手绘示意图，标注位置为示意，非精确测绘。</li>
-      <li>范围：1978—2026 年，含国家元首、政府首脑、立法机构负责人与国际组织主要负责人；部级及以下、前政要暂未收入。</li>
+      <li>范围：1978—2026 年共 106 人次；以国家元首、政府首脑、立法机构负责人和国际组织主要负责人为主体，并收入以个人身份来访的前政要、王室成员与部长级人士，同一人多次来访分别计入。</li>
     </ul>
+    <p class="replay-row"><button class="linkbtn" id="introReplay">▶ 重播开场动画</button></p>
     <p class="about-foot">区域国别学概论 · 期末作业 · 燕园与世界的地理联结</p>
   </div>
 </div>
 
-<script src="data.js?v=31"></script>
-<script src="app.js?v=31"></script>
+<script src="data.js?v=32"></script>
+<script src="app.js?v=32"></script>
+<script src="intro.js?v=1"></script>
 </body>
 </html>
