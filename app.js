@@ -35,7 +35,7 @@
   }
 
   function zoomAt(factor, cx, cy) {
-    const nw = Math.min(W * 1.05, Math.max(220, view.w / factor));
+    const nw = Math.min(W * 1.6, Math.max(220, view.w / factor));
     const k = nw / view.w;
     const nx = cx - (cx - view.x) * k;
     const ny = cy - (cy - view.y) * k;
@@ -43,10 +43,9 @@
     clampView(); applyView();
   }
   function clampView() {
-    view.w = Math.min(W, Math.max(220, view.w));
+    // 只限制缩放范围；平移不再夹在底图边界内，可以自由拖动
+    view.w = Math.min(W * 1.6, Math.max(220, view.w));
     view.h = view.w * (H / W);
-    view.x = Math.min(W - view.w, Math.max(0, view.x));
-    view.y = Math.min(H - view.h, Math.max(0, view.y));
   }
   function svgPoint(evt) {
     const r = mapwrap.getBoundingClientRect();
@@ -357,9 +356,18 @@
     fitTo(fitPts, 200);
   }
 
+  function resetDetailCompact() {
+    const panel = document.getElementById('detail');
+    const btn = document.getElementById('dcollapse');
+    if (!panel) return;
+    panel.classList.remove('compact');
+    if (btn) { btn.textContent = '▾'; btn.title = '收起信息栏'; }
+  }
+
   function showPerson(key, idx) {
     const p = PEOPLE.find(x => x.key === key);
     if (!p) return;
+    resetDetailCompact();
     state.personKey = key;
     state.visitIdx = (idx === undefined) ? p.visits.length - 1 : idx;
     state.locFilter = null;
@@ -397,6 +405,10 @@
     svg.addEventListener('pointerup', () => { drag = null; svg.classList.remove('dragging'); });
     svg.addEventListener('pointercancel', () => { drag = null; svg.classList.remove('dragging'); });
 
+    svg.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.marker')) return;
+      view = { ...HOME }; applyView();
+    });
     svg.addEventListener('wheel', (e) => {
       e.preventDefault();
       const p = svgPoint(e);
@@ -674,6 +686,43 @@
       <p class="heattop">${top}</p>`;
   }
 
+  // ---------- detail panel resize / collapse ----------
+  function initDetailResize() {
+    const panel = document.getElementById('detail');
+    const grip = document.getElementById('detailGrip');
+    const collapse = document.getElementById('dcollapse');
+    if (!panel || !grip) return;
+    let drag = null;
+    grip.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      const r = panel.getBoundingClientRect();
+      drag = { y: e.clientY, h: r.height };
+      document.body.classList.add('detail-dragging');
+    });
+    grip.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const maxH = ((panel.parentElement && panel.parentElement.clientHeight) || window.innerHeight) - 70;
+      const h = Math.max(64, Math.min(maxH, drag.h + (e.clientY - drag.y)));
+      panel.style.height = h + 'px';
+      panel.style.maxHeight = 'none';
+    });
+    const end = () => { drag = null; document.body.classList.remove('detail-dragging'); };
+    grip.addEventListener('pointerup', end);
+    grip.addEventListener('pointercancel', end);
+    grip.addEventListener('dblclick', () => {
+      panel.style.height = ''; panel.style.maxHeight = '';
+      panel.classList.remove('compact');
+      if (collapse) { collapse.textContent = '▾'; collapse.title = '收起信息栏'; }
+    });
+    if (collapse) collapse.addEventListener('click', () => {
+      const on = panel.classList.toggle('compact');
+      panel.style.height = ''; panel.style.maxHeight = '';
+      collapse.textContent = on ? '▴' : '▾';
+      collapse.title = on ? '展开信息栏' : '收起信息栏';
+    });
+  }
+
   // ---------- init ----------
   async function init() {
     if (window.PKU_DATA) {
@@ -687,7 +736,7 @@
       });
     }
     buildPeople();
-    renderMarkers(); renderSeries(); renderDecades(); renderList(); bindMap(); applyView();
+    renderMarkers(); renderSeries(); renderDecades(); renderList(); bindMap(); initDetailResize(); applyView();
     const qs = new URLSearchParams(location.search);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#dclose').click(); });
     if (qs.get('leader')) {
