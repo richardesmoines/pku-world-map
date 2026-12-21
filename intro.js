@@ -23,7 +23,7 @@
       story.classList.remove('on'); title.classList.add('on');
     } else {
       story.classList.add('on');
-      timers.push(setTimeout(() => { story.classList.remove('on'); title.classList.add('on'); }, 8800));
+      timers.push(setTimeout(() => { story.classList.remove('on'); title.classList.add('on'); }, 18800));
     }
   }
 
