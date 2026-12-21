@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>燕园·世界 —— 外国政要访北大动线图</title>
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
 <header class="topbar">
@@ -50,9 +50,14 @@
       <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
         <defs>
           <radialGradient id="heatGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#e01b1b" stop-opacity="0.55"/>
-            <stop offset="55%" stop-color="#e85d2a" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#f0a020" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#b2182b" stop-opacity="0.85"/>
+            <stop offset="45%" stop-color="#e34a33" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#fdbb84" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="heatCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7f0000" stop-opacity="0.9"/>
+            <stop offset="70%" stop-color="#cb181d" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#cb181d" stop-opacity="0"/>
           </radialGradient>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="6" result="b"/>
@@ -145,7 +150,7 @@
   </div>
 </div>
 
-<script src="data.js?v=26"></script>
-<script src="app.js?v=26"></script>
+<script src="data.js?v=28"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>
