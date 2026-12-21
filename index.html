@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>燕园·世界 —— 外国政要访北大动线图</title>
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
 <header class="topbar">
@@ -37,6 +37,7 @@
       <button class="chip" data-cat="王室成员">王室成员</button>
       <button class="chip" data-cat="部长级">部长级</button>
     </div>
+    <div class="series" id="series"></div>
     <div class="decades" id="decades"></div>
     <ol class="list" id="list"></ol>
     <div class="sidebar-foot">
@@ -96,12 +97,16 @@
       <div class="visit-chips" id="dvisits"></div>
       <div class="dbody">
         <div class="block">
-          <h3>到访动线</h3>
+          <h3 id="hroute">到访动线</h3>
           <ol id="droute" class="steps"></ol>
         </div>
         <div class="block">
-          <h3>来访成果</h3>
+          <h3 id="houtcome">来访成果</h3>
           <p id="doutcome"></p>
+        </div>
+        <div class="block" id="dtagBlock" hidden>
+          <h3>成果类型</h3>
+          <div class="tagrow" id="dtags"></div>
         </div>
         <div class="block" id="dphotosBlock" hidden>
           <h3>现场照片</h3>
@@ -150,7 +155,7 @@
   </div>
 </div>
 
-<script src="data.js?v=28"></script>
-<script src="app.js?v=28"></script>
+<script src="data.js?v=30"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>
