@@ -231,3 +231,13 @@ body{
 .heatbar u{display:inline-block;height:8px;width:130px;border-radius:4px;background:linear-gradient(90deg,#fdd49e,#fdae61,#e34a33,#7f0000)}
 .heattop{display:flex;flex-wrap:wrap;gap:2px 10px;margin:4px 0 0;color:#6d5f54;font-size:10.5px}
 .heattop i{font-style:normal;color:var(--red);font-weight:700;margin-right:2px}
+
+.series{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 16px 8px}
+.series .slab{font-size:11px;color:#9a8a78;margin-right:2px}
+.schip{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fffdf9;color:#5f5348;cursor:pointer}
+.schip i{font-style:normal;color:#9a8a78;margin-left:4px;font-size:10px}
+.schip:hover{border-color:var(--gold)}
+.schip.active{background:var(--red);border-color:var(--red);color:#fff}
+.schip.active i{color:#ffd9c9}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:3px 9px;border-radius:6px;background:#f6efe2;color:#7a5a22;border:1px solid #eadcc0}
