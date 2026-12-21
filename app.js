@@ -212,7 +212,7 @@
                     law:[18,22,'start'], langrun:[16,-10,'start'], sackler:[-16,-12,'end'],
                     packard:[-16,-18,'end'], dem:[-16,-10,'end'], physics:[16,6,'start'],
                     taigor:[-16,-14,'end'], nmr:[-16,-14,'end'],
-                    saudi:[-16,-16,'end'], zhihua:[16,12,'start'], zhengda:[-16,-12,'end'], friendtree:[18,26,'start'], wprocessor:[-16,-14,'end'], yiti:[-16,-8,'end'], fangli:[-18,-14,'end'], guanghua:[18,-14,'start'], lake:[18,16,'start'], sis:[16,-12,'start'], chengzeyuan:[16,-14,'start'] }[id] || [16,6,'start'];
+                    saudi:[-16,-16,'end'], zhihua:[16,12,'start'], zhengda:[-16,-12,'end'], friendtree:[18,26,'start'], wprocessor:[-16,-14,'end'], yiti:[-16,-8,'end'], fangli:[-18,-14,'end'], guanghua:[18,-14,'start'], lake:[18,16,'start'], sis:[16,-12,'start'], chengzeyuan:[16,-14,'start'], yanjing:[-16,-16,'end'] }[id] || [16,6,'start'];
       const hitR = id === 'campus' ? 0 : 34;
       g.innerHTML = `
         <circle class="hit" cx="${loc.x}" cy="${loc.y}" r="${hitR}" fill="transparent"></circle>
@@ -330,7 +330,7 @@
     }
     $('#dname').textContent = ld.name;
     $('#dtitle').textContent = `${ld.flag} ${ld.title} · ${ld.country}`;
-    $('#ddate').textContent = `${ld.date}　${ld.cat}`;
+    $('#ddate').textContent = `${ld.date}${ld.dateEnd ? ' — ' + ld.dateEnd : ''}　${ld.cat}`;
     $('#hroute').textContent = '到访动线';
     $('#houtcome').textContent = '来访成果';
     $('#droute').innerHTML = pts.map(p => `<li>${p.name}</li>`).join('');
@@ -450,6 +450,7 @@
     guanghua: '光华管理学院1号楼在智华楼北侧，内设898创新空间；2018年奥朗德在此演讲《欧洲一体化》。',
     sis: '国际关系学院在勺园·正大国际中心正对面的国关楼，秋林报告厅在此；基辛格 2006 年在此接受名誉博士，马瓦拉 2025 年在此演讲。',
     chengzeyuan: '承泽园在校园最西侧，是国家发展研究院新院区；2025年古铁雷斯在此与学者座谈“中国式现代化”。',
+    yanjing: '燕京学堂在静园三院：2023年拉法兰在此受聘“徐淑希讲席教授”并演讲。',
     lake: '未名湖—博雅塔：卡梅伦 2010 年演讲后独自绕湖一周、参观博雅塔；施泰因迈尔 2026 年由德语系学生陪同沿北岸小路步行；梅德韦杰夫 2008 年演讲后也来湖边与学生交谈。',
     lakenorth: '未名湖北岸的小路：施泰因迈尔 2026 年由德语系学生陪同步行，照片里的树影与路灯就在这一段。'
   };
